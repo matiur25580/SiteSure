@@ -4,22 +4,39 @@ SiteSure is a multi-tenant workplace safety and compliance platform for factorie
 
 It helps safety teams manage hazard reports, risk assessments, digital work permits, contractor onboarding, inspections, incident investigations, and corrective actions through auditable workflows.
 
-## Product direction
+## Technology
+- React, TypeScript, Vite
+- Node.js, Express, TypeScript
+- MongoDB, Mongoose
+- Zod environment validation, Helmet, CORS, rate limiting, Pino logging
+- Vitest and Supertest
+- Docker Compose and GitHub Actions
 
-The platform is being developed as an enterprise-oriented MERN application with a TypeScript monorepo:
+## Prerequisites
+- Node.js 22+
+- npm 10+
+- Docker Desktop (optional, for MongoDB and containerized development)
 
-- **Web:** React, TypeScript, and Vite.
-- **API:** Node.js, Express, and TypeScript.
-- **Data:** MongoDB and Mongoose.
-- **Quality:** automated tests, linting, formatting, and CI.
+## Local development
+1. Copy .env.example to .env and review the values.
+2. Start MongoDB locally, or run docker compose up -d mongo.
+3. Install dependencies with npm install.
+4. Start the API and web application with npm run dev.
 
-## Development
+The web app is available at http://localhost:5173; the API is available at http://localhost:4000.
 
-The implementation roadmap and setup instructions will be expanded as the foundation and product capabilities are delivered.
+## Quality commands
+- npm run typecheck
+- npm test
+- npm run build
+- npm run lint
+- npm run format:check
 
-## Security principles
+## API health
+- GET /api/health/live checks process liveness.
+- GET /api/health reports API and MongoDB readiness.
 
-- Validate all untrusted input at API boundaries.
-- Keep secrets in environment variables; never commit credentials.
-- Enforce tenant isolation and authorization on the server.
-- Record security-relevant and business-critical changes in auditable workflows.
+## Milestone 1 scope
+This milestone establishes the TypeScript monorepo, React web shell, Express API, MongoDB connection lifecycle, validated environment configuration, baseline security middleware, structured logging, health endpoints, automated API tests, Dockerfiles, Compose services, and CI workflow.
+
+Domain modules, authentication, tenant isolation, authorization, and safety workflows are intentionally reserved for subsequent milestones.
