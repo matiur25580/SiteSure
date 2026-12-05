@@ -8,6 +8,7 @@ import { logger } from "./lib/logger.js";
 import { healthRouter } from "./routes/health.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { organizationRouter } from "./modules/organizations/organization.routes.js";
+import { hazardRouter } from "./modules/hazards/hazard.routes.js";
 import { notFoundHandler } from "./middleware/not-found.js";
 import { errorHandler } from "./middleware/error-handler.js";
 
@@ -27,5 +28,6 @@ app.get("/", (_req, res) => res.json({ name: "SiteSure API", version: "0.2.0" })
 app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/organizations", organizationRouter);
+app.use("/api/organizations", hazardRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
