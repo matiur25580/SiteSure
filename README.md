@@ -51,3 +51,18 @@ API routes:
 - GET/PATCH /api/organizations/:organizationId/hazards/:hazardId
 
 Lifecycle: reported → triaged → in progress → resolved → closed. Every request requires authenticated organization membership and the relevant role permission.
+
+
+## Milestone 4 — Permit-to-work control
+
+The permit-to-work module provides tenant-scoped creation, listing, search, detail retrieval and validated status transitions for hot work, confined space, work at height, electrical isolation, excavation, lifting operations and general work. Each permit records its work scope, location, required control measures, validity window, requester and reviewer.
+
+Permit lifecycle: draft → submitted → approved → active → completed. Rejected, suspended and cancelled states are explicitly modeled. Activation is allowed only inside the approved validity window. Permits are limited to a seven-day window and linked hazard references are validated against the active organization. Every creation and status transition emits an append-only audit event.
+
+Routes:
+- `GET /api/organizations/:organizationId/permits`
+- `POST /api/organizations/:organizationId/permits`
+- `GET /api/organizations/:organizationId/permits/:permitId`
+- `PATCH /api/organizations/:organizationId/permits/:permitId/status`
+
+Permit management is restricted by the existing `permits:manage` permission (owner, admin and safety manager). This software workflow does not replace statutory permits, site-specific procedures or competent-person authorization.
