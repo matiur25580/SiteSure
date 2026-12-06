@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Activity, AlertTriangle, ClipboardCheck, ShieldCheck, LogOut, Users, Building2, ArrowUpRight, LockKeyhole, Plus } from "lucide-react";
 import HazardCenter from "./modules/HazardCenter.js";
+import PermitCenter from "./modules/PermitCenter.js";
 
 type Organization = { id: string; name: string; slug: string; role: string };
 type User = { id: string; fullName: string; email: string };
@@ -104,6 +105,7 @@ export default function App() {
     {canInvite && <section className="workspace-card invite-card"><div className="card-heading"><Plus size={18} /> Add an existing SiteSure user</div><form className="invite-form" onSubmit={inviteMember}><input type="email" required value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} placeholder="colleague@company.com" /><select value={inviteRole} onChange={e => setInviteRole(e.target.value)}><option value="admin">Admin</option><option value="safety_manager">Safety manager</option><option value="supervisor">Supervisor</option><option value="worker">Worker</option><option value="contractor">Contractor</option></select><button className="primary-button" disabled={busy}>Add member</button></form><p className="muted">Membership changes are tenant-scoped and recorded in the audit trail.</p></section>}
     {error && <p className="feedback error">{error}</p>}{success && <p className="feedback success">{success}</p>}
     {activeOrg && token && <HazardCenter organizationId={activeOrg.id} token={token} role={activeOrg.role} />}
+    {activeOrg && token && <PermitCenter organizationId={activeOrg.id} token={token} role={activeOrg.role} />}
     <section className="module-grid" aria-label="Platform modules"><article className="module-card"><div className="module-icon"><AlertTriangle size={20} /></div><span className="module-number">01</span><h2>Hazard management</h2><p>Capture observations and route risk items for review.</p></article><article className="module-card"><div className="module-icon"><ClipboardCheck size={20} /></div><span className="module-number">02</span><h2>Safety inspections</h2><p>Standardize site inspections and track corrective actions.</p></article><article className="module-card"><div className="module-icon"><ShieldCheck size={20} /></div><span className="module-number">03</span><h2>Compliance oversight</h2><p>Build an auditable view of operational safety controls.</p></article></section>
     <footer><span>SiteSure</span><span>Enterprise safety platform · Identity & tenancy milestone</span></footer>
   </main>;
