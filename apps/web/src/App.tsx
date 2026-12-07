@@ -3,6 +3,7 @@ import { Activity, AlertTriangle, ClipboardCheck, ShieldCheck, LogOut, Users, Bu
 import HazardCenter from "./modules/HazardCenter.js";
 import PermitCenter from "./modules/PermitCenter.js";
 import ContractorCenter from "./modules/ContractorCenter.js";
+import InspectionCenter from "./modules/InspectionCenter.js";
 
 type Organization = { id: string; name: string; slug: string; role: string };
 type User = { id: string; fullName: string; email: string };
@@ -108,6 +109,7 @@ export default function App() {
     {activeOrg && token && <HazardCenter organizationId={activeOrg.id} token={token} role={activeOrg.role} />}
     {activeOrg && token && <PermitCenter organizationId={activeOrg.id} token={token} role={activeOrg.role} />}
     {activeOrg && token && <ContractorCenter organizationId={activeOrg.id} token={token} role={activeOrg.role} />}
+    {activeOrg && token && <InspectionCenter organizationId={activeOrg.id} token={token} role={activeOrg.role} />}
     <section className="module-grid" aria-label="Platform modules"><article className="module-card"><div className="module-icon"><AlertTriangle size={20} /></div><span className="module-number">01</span><h2>Hazard management</h2><p>Capture observations and route risk items for review.</p></article><article className="module-card"><div className="module-icon"><ClipboardCheck size={20} /></div><span className="module-number">02</span><h2>Safety inspections</h2><p>Standardize site inspections and track corrective actions.</p></article><article className="module-card"><div className="module-icon"><ShieldCheck size={20} /></div><span className="module-number">03</span><h2>Compliance oversight</h2><p>Build an auditable view of operational safety controls.</p></article></section>
     <footer><span>SiteSure</span><span>Enterprise safety platform · Identity & tenancy milestone</span></footer>
   </main>;
