@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createAccessToken, createRefreshToken, hashRefreshToken, hashPassword, verifyPassword, verifyAccessToken } from "./auth.security.js";
-import { hasPermission } from "../organizations/permissions.js";
+import { hasPermission, ORGANIZATION_ROLES, PERMISSIONS, type OrganizationRole, type Permission } from "../organizations/permissions.js";
 
 describe("authentication security primitives", () => {
   it("hashes passwords and verifies only the matching password", async () => {
@@ -20,14 +20,35 @@ describe("authentication security primitives", () => {
     expect(verifyAccessToken(token)).toEqual({ sub: "507f1f77bcf86cd799439011", sid: "507f191e810c19729de860ea", typ: "access" });
   });
 });
+
 describe("organization permission matrix", () => {
-  it("limits worker capabilities", () => {
-    expect(hasPermission("worker", "hazards:create")).toBe(true);
-    expect(hasPermission("worker", "members:invite")).toBe(false);
-    expect(hasPermission("worker", "audit:read")).toBe(false);
+  const expected: Record<OrganizationRole, readonly Permission[]> = {
+    owner: [...PERMISSIONS],
+    admin: [...PERMISSIONS],
+    safety_manager: [
+      "organization:read", "members:read", "safety:read", "hazards:create", "hazards:review",
+      "inspections:manage", "permits:manage", "contractors:read", "contractors:manage",
+      "corrective-actions:read", "corrective-actions:update", "corrective-actions:verify", "audit:read",
+    ],
+    supervisor: [
+      "organization:read", "members:read", "safety:read", "hazards:create", "hazards:review",
+      "inspections:manage", "contractors:read", "corrective-actions:read", "corrective-actions:update",
+    ],
+    worker: ["organization:read", "safety:read", "hazards:create", "corrective-actions:read", "corrective-actions:update"],
+    contractor: ["organization:read", "safety:read", "hazards:create"],
+  };
+
+  it.each(ORGANIZATION_ROLES)("enforces the complete permission contract for %s", (role) => {
+    for (const permission of PERMISSIONS) {
+      expect(hasPermission(role, permission), `${role} -> ${permission}`).toBe(expected[role].includes(permission));
+    }
   });
-  it("grants owner administration capabilities", () => {
-    expect(hasPermission("owner", "members:role:update")).toBe(true);
-    expect(hasPermission("owner", "audit:read")).toBe(true);
+
+  it("does not grant a permission to roles outside its explicit grant list", () => {
+    for (const role of ORGANIZATION_ROLES) {
+      for (const permission of PERMISSIONS) {
+        if (!expected[role].includes(permission)) expect(hasPermission(role, permission)).toBe(false);
+      }
+    }
   });
 });
