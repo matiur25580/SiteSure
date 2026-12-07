@@ -8,3 +8,6 @@ describe("SiteSure API foundation", () => {
 });
 
 it("requires authentication for contractor onboarding routes",async()=>{const response=await request(app).get("/api/organizations/507f1f77bcf86cd799439011/contractors");expect(response.status).toBe(401);});
+
+it("requires authentication for safety inspection routes",async()=>{const response=await request(app).get("/api/organizations/507f1f77bcf86cd799439011/inspections");expect(response.status).toBe(401);});
+it("requires authentication for corrective action routes",async()=>{const response=await request(app).get("/api/organizations/507f1f77bcf86cd799439011/corrective-actions");expect(response.status).toBe(401);});
