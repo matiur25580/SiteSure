@@ -10,7 +10,7 @@ const grants: Record<OrganizationRole, readonly Permission[]> = {
   owner: PERMISSIONS,
   admin: PERMISSIONS,
   safety_manager: ["organization:read", "members:read", "safety:read", "hazards:create", "hazards:review", "inspections:manage", "permits:manage", "contractors:read", "contractors:manage", "corrective-actions:read", "corrective-actions:update", "corrective-actions:verify", "audit:read"],
-  supervisor: ["organization:read", "members:read", "safety:read", "hazards:create", "hazards:review", "inspections:manage", "contractors:read"],
+  supervisor: ["organization:read", "members:read", "safety:read", "hazards:create", "hazards:review", "inspections:manage", "contractors:read", "corrective-actions:read", "corrective-actions:update"],
   worker: ["organization:read", "safety:read", "hazards:create", "corrective-actions:read", "corrective-actions:update"],
   contractor: ["organization:read", "safety:read", "hazards:create"],
 };
