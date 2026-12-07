@@ -49,18 +49,21 @@ inspectionRouter.patch("/:organizationId/inspections/:inspectionId",requireOrgan
 inspectionRouter.post("/:organizationId/inspections/:inspectionId/submit",requireOrganization,requirePermission("inspections:manage"),async(req,res,next)=>{try{
  const org=req.organizationMembership!.organizationId,inspection=await Inspection.findOne({_id:req.params.inspectionId,organizationId:org});
  if(!inspection){res.status(404).json({error:{code:"INSPECTION_NOT_FOUND",message:"Inspection was not found."}});return;}
- if(!canTransitionInspection(inspection.status as InspectionStatus,"submitted")){res.status(409).json({error:{code:"INVALID_INSPECTION_TRANSITION",message:"Only draft inspections can be submitted."}});return;}
- if(!inspectionIsComplete(inspection.checklist)){res.status(422).json({error:{code:"CHECKLIST_INCOMPLETE",message:"Every checklist item must be marked pass, fail or not applicable."}});return;}
+ if(inspection.status==="draft"&&!inspectionIsComplete(inspection.checklist)){res.status(422).json({error:{code:"CHECKLIST_INCOMPLETE",message:"Every checklist item must be marked pass, fail or not applicable."}});return;}
+ if(inspection.status!=="draft"&&inspection.status!=="submitted"){res.status(409).json({error:{code:"INVALID_INSPECTION_TRANSITION",message:"Only draft or already-submitted inspections can be submitted."}});return;}
  const now=new Date(),failures=inspection.checklist.filter(item=>item.result==="fail");
- const updated=await Inspection.findOneAndUpdate({_id:inspection._id,organizationId:org,status:"draft"},{$set:{status:"submitted",submittedAt:now}},{new:true});
- if(!updated){res.status(409).json({error:{code:"CONCURRENT_INSPECTION_UPDATE",message:"Inspection changed during submission. Reload and retry."}});return;}
- const created=[];
- for(const item of failures){const reference=`CA-${new Date().getUTCFullYear()}-${new mongoose.Types.ObjectId().toString().slice(-6).toUpperCase()}`;
-  const action=await CorrectiveAction.create({organizationId:org,reference,inspectionId:inspection._id,findingKey:item.key,description:item.notes.trim()||item.label,siteLocation:inspection.siteLocation,priority:"medium",dueAt:new Date(now.getTime()+7*86400000),status:"open"});
-  created.push(action);
+ let updated=inspection,transitioned=false;
+ if(inspection.status==="draft"){
+  const changed=await Inspection.findOneAndUpdate({_id:inspection._id,organizationId:org,status:"draft"},{$set:{status:"submitted",submittedAt:now}},{new:true});
+  if(!changed){const latest=await Inspection.findOne({_id:inspection._id,organizationId:org});if(latest?.status!=="submitted"){res.status(409).json({error:{code:"CONCURRENT_INSPECTION_UPDATE",message:"Inspection changed during submission. Reload and retry."}});return;}updated=latest;}else{updated=changed;transitioned=true;}
  }
- await AuditEvent.create({organizationId:org,actorUserId:req.auth!.userId,action:"inspection.submitted",targetType:"inspection",targetId:inspection.id,metadata:{reference:inspection.reference,failedChecks:failures.length,correctiveActionsCreated:created.length},ipAddress:req.ip});
- res.json({inspection:updated,correctiveActions:created});
+ const actions=[];
+ for(const item of failures){const reference=`CA-${new Date().getUTCFullYear()}-${new mongoose.Types.ObjectId().toString().slice(-6).toUpperCase()}`;
+  const action=await CorrectiveAction.findOneAndUpdate({organizationId:org,inspectionId:inspection._id,findingKey:item.key},{$setOnInsert:{organizationId:org,reference,inspectionId:inspection._id,findingKey:item.key,description:item.notes.trim()||item.label,siteLocation:inspection.siteLocation,priority:"medium",dueAt:new Date((inspection.submittedAt??now).getTime()+7*86400000),status:"open"}},{new:true,upsert:true,setDefaultsOnInsert:true});
+  actions.push(action);
+ }
+ if(transitioned)await AuditEvent.create({organizationId:org,actorUserId:req.auth!.userId,action:"inspection.submitted",targetType:"inspection",targetId:inspection.id,metadata:{reference:inspection.reference,failedChecks:failures.length,correctiveActionsCreated:actions.length},ipAddress:req.ip});
+ res.json({inspection:updated,correctiveActions:actions});
  }catch(e){next(e);}});
 inspectionRouter.patch("/:organizationId/inspections/:inspectionId/review",requireOrganization,requirePermission("inspections:manage"),async(req,res,next)=>{try{
  const parsed=reviewSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:{code:"VALIDATION_ERROR",details:parsed.error.flatten()}});return;}
