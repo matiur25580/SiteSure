@@ -32,6 +32,12 @@ The web app is available at http://localhost:5173; the API is available at http:
 - npm run lint
 - npm run format:check
 
+## API and security documentation
+- [API reference](docs/api-reference.md) — implemented route inventory, authentication, permissions, lifecycle notes and response conventions.
+- [Security and test coverage matrix](docs/security-test-matrix.md) — existing automated evidence, explicit coverage limitations and prioritized verification gaps.
+- [Architecture notes](docs/ARCHITECTURE.md)
+- [Existing milestone API notes](docs/API.md)
+
 ## API health
 - GET /api/health/live checks process liveness.
 - GET /api/health reports API and MongoDB readiness.
