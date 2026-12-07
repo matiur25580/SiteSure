@@ -72,3 +72,58 @@ The contractor register captures tenant-scoped legal identity, service scope, re
 
 ## Milestone 6 — Safety inspections and corrective actions
 SiteSure now supports tenant-scoped workplace inspections with explicit checklist outcomes, draft editing, controlled submission and safety-leader review. Failed checks generate linked corrective actions with traceable references and default due dates. Actions can be assigned to active organization members, progressed with completion notes and independently verified by an owner, admin or safety manager before closure. Workers can see and update only their assigned actions. The workflow is an auditable follow-up aid, not an automated safety clearance or substitute for competent on-site inspection.
+
+
+---
+
+## Enterprise project guide
+
+### Product positioning
+Workplace safety teams coordinate hazards, risk assessments, permits, contractor onboarding, inspections, investigations and corrective actions.
+
+### Capability map
+- Safety operations command center
+- Hazard and risk register
+- Risk assessment workspace
+- Permit-to-work control
+- Contractor assurance register
+- Site onboarding review
+- Safety inspection planner
+- Corrective action tracker
+- Incident investigation workspace
+- Evidence and audit register
+- Compliance readiness overview
+- Safety performance analytics
+
+### Architecture and engineering approach
+The project builds on its existing React, TypeScript, Express and MongoDB/Mongoose foundation. Domain rules belong in the API; validate untrusted input at the boundary, keep authorization server-side, scope organization data from authenticated membership where multi-tenancy is implemented, and preserve auditable lifecycle decisions.
+
+### Security and operational guidance
+- Keep production secrets outside source control and inject them through a managed secret store.
+- Use HTTPS, least-privilege roles, bounded pagination, validated state transitions and tenant-scoped database queries.
+- Treat the frontend as a user-experience layer, never as the authorization boundary.
+- Review the scope limitations and security notes documented above before integrating external systems or using the platform operationally.
+
+### Quality gates
+Run the repository's documented install, typecheck, test, lint/format and build commands before proposing a release. CI status must be checked against the exact commit under review.
+
+### Industry-aligned roadmap candidates
+Potential next-stage investments include SSO/MFA and lifecycle-based provisioning, event-driven integrations with documented retry/idempotency contracts, richer observability and service-level objectives, accessibility verification, data-retention controls, backup/restore exercises and threat-model review. These are roadmap candidates only unless separately listed as delivered milestones above.
+
+## Illustrative dashboard gallery
+The following 12 dashboard concepts are presented in a **single-column vertical layout**. All names, counts, charts and records in the illustration are fictional sample data; these are design mockups, not captured product screenshots, live metrics or proof that every pictured workflow is implemented.
+
+![SiteSure — 12 illustrative dashboard concepts](docs/assets/dashboard-gallery.svg)
+
+1. **Safety operations command center** — A concept view for safety operations command center, showing workflow context, operational signals and review priorities.
+2. **Hazard and risk register** — A concept view for hazard and risk register, showing workflow context, operational signals and review priorities.
+3. **Risk assessment workspace** — A concept view for risk assessment workspace, showing workflow context, operational signals and review priorities.
+4. **Permit-to-work control** — A concept view for permit-to-work control, showing workflow context, operational signals and review priorities.
+5. **Contractor assurance register** — A concept view for contractor assurance register, showing workflow context, operational signals and review priorities.
+6. **Site onboarding review** — A concept view for site onboarding review, showing workflow context, operational signals and review priorities.
+7. **Safety inspection planner** — A concept view for safety inspection planner, showing workflow context, operational signals and review priorities.
+8. **Corrective action tracker** — A concept view for corrective action tracker, showing workflow context, operational signals and review priorities.
+9. **Incident investigation workspace** — A concept view for incident investigation workspace, showing workflow context, operational signals and review priorities.
+10. **Evidence and audit register** — A concept view for evidence and audit register, showing workflow context, operational signals and review priorities.
+11. **Compliance readiness overview** — A concept view for compliance readiness overview, showing workflow context, operational signals and review priorities.
+12. **Safety performance analytics** — A concept view for safety performance analytics, showing workflow context, operational signals and review priorities.
