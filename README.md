@@ -66,3 +66,6 @@ Routes:
 - `PATCH /api/organizations/:organizationId/permits/:permitId/status`
 
 Permit management is restricted by the existing `permits:manage` permission (owner, admin and safety manager). This software workflow does not replace statutory permits, site-specific procedures or competent-person authorization.
+
+## Milestone 5 — Contractor assurance and site onboarding
+The contractor register captures tenant-scoped legal identity, service scope, requested site locations, insurance validity and HTTPS evidence references. Contractor onboarding is reviewed by authorized safety leaders, with current insurance, safety policy and competency evidence required for approval. Rejections and suspensions require a rationale. Evidence links are metadata references only; SiteSure does not upload, fetch or verify external documents. Approval is an internal onboarding decision and does not itself grant statutory authorization or replace site induction, permit controls or competent-person checks.

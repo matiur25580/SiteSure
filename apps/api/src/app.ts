@@ -10,6 +10,7 @@ import { authRouter } from "./modules/auth/auth.routes.js";
 import { organizationRouter } from "./modules/organizations/organization.routes.js";
 import { hazardRouter } from "./modules/hazards/hazard.routes.js";
 import { permitRouter } from "./modules/permits/permit.routes.js";
+import { contractorRouter } from "./modules/contractors/contractor.routes.js";
 import { notFoundHandler } from "./middleware/not-found.js";
 import { errorHandler } from "./middleware/error-handler.js";
 
@@ -31,5 +32,6 @@ app.use("/api/auth", authRouter);
 app.use("/api/organizations", organizationRouter);
 app.use("/api/organizations", hazardRouter);
 app.use("/api/organizations", permitRouter);
+app.use("/api/organizations", contractorRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
